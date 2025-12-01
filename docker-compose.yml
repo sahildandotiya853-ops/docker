@@ -1,0 +1,29 @@
+version: '3.9'
+
+
+services:
+  server:
+    build: ./server
+    container_name: express_server
+    ports:
+      - "3000:3000"
+    networks:
+      - fullstack_net
+    restart: unless-stopped
+
+
+  client:
+    build: ./client
+    container_name: react-p
+    ports:
+      - "5173:4000"
+    networks:
+      - fullstack_net
+    depends_on:
+      - server
+    restart: unless-stopped
+
+
+networks:
+  fullstack_net:
+    driver: bridge
